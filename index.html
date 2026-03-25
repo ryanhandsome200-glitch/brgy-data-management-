@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Brgy Data Management - Profile</title>
+    <link rel="stylesheet" href="./styles.css" />
+    <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
+  </head>
+  <body>
+    <header class="app-header">
+      <div class="brand">
+        <div class="brand__title">Brgy Data Management</div>
+        <div class="brand__subtitle">Standalone Barangay Profile & PDF Export</div>
+      </div>
+      <nav class="app-nav" aria-label="Primary">
+        <button class="nav-btn is-active" data-view="edit">Profile Editor</button>
+        <button class="nav-btn" data-view="preview">Preview</button>
+        <button class="nav-btn" data-view="manage">Import/Export</button>
+        <button class="nav-btn" data-view="help">Features</button>
+      </nav>
+    </header>
+
+    <main class="app-main">
+      <section class="view is-active" id="view-edit" data-view-pane="edit">
+        <div class="grid">
+          <div class="card">
+            <div class="card__header">
+              <h2 class="card__title">Barangay Profile Data</h2>
+              <div class="card__actions">
+                <button id="btn-generate-profile-pdf" class="btn btn-primary" type="button">
+                  Export Profile PDF
+                </button>
+              </div>
+            </div>
+            <div id="form" class="form"></div>
+            <div class="form__footer">
+              <button id="btn-reset-sample" class="btn" type="button">Reset Sample Data</button>
+              <div class="status" aria-live="polite">
+                <span id="save-status">Ready.</span>
+              </div>
+            </div>
+          </div>
+
+          <aside class="card card--preview">
+            <div class="card__header">
+              <h2 class="card__title">Quick Summary</h2>
+            </div>
+            <div id="summary" class="summary"></div>
+            <div class="divider"></div>
+            <div class="small">
+              Tip: Changes are autosaved to your browser. You can also export/import JSON in the
+              “Import/Export” tab.
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <section class="view" id="view-preview" data-view-pane="preview">
+        <div class="card">
+          <div class="card__header">
+            <h2 class="card__title">Profile Preview</h2>
+            <div class="card__actions">
+              <button id="btn-generate-profile-pdf-2" class="btn btn-primary" type="button">
+                Export Profile PDF
+              </button>
+            </div>
+          </div>
+          <div id="preview" class="preview"></div>
+        </div>
+      </section>
+
+      <section class="view" id="view-manage" data-view-pane="manage">
+        <div class="grid grid--two">
+          <div class="card">
+            <div class="card__header">
+              <h2 class="card__title">Export Data (JSON)</h2>
+            </div>
+            <p class="muted">
+              Download a JSON copy of your barangay profile data so you can back it up or share it.
+            </p>
+            <button id="btn-export-json" class="btn btn-primary" type="button">Download JSON</button>
+          </div>
+
+          <div class="card">
+            <div class="card__header">
+              <h2 class="card__title">Import Data (JSON)</h2>
+            </div>
+            <p class="muted">
+              Select a previously exported JSON file. This will overwrite the current profile data.
+            </p>
+            <input id="file-import-json" type="file" accept="application/json" />
+            <div class="form__footer">
+              <button id="btn-import-json" class="btn btn-primary" type="button">Import JSON</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="view" id="view-help" data-view-pane="help">
+        <div class="grid grid--two">
+          <div class="card">
+            <div class="card__header">
+              <h2 class="card__title">App Features & Functionalities</h2>
+              <div class="card__actions">
+                <button id="btn-generate-features-pdf" class="btn btn-primary" type="button">
+                  Export Features PDF
+                </button>
+              </div>
+            </div>
+            <div id="features" class="features"></div>
+          </div>
+
+          <div class="card">
+            <div class="card__header">
+              <h2 class="card__title">How to Use</h2>
+            </div>
+            <ol class="steps">
+              <li>Fill in the barangay profile fields in “Profile Editor”.</li>
+              <li>Autosave stores your data in your browser.</li>
+              <li>
+                Click “Export Profile PDF” to generate a printable barangay profile report.
+              </li>
+              <li>
+                Use “Import/Export” to back up your data as JSON.
+              </li>
+            </ol>
+            <div class="divider"></div>
+            <div class="small muted">
+              Note: This is a standalone web app (no server). If you clear browser storage, you may lose data unless you export JSON.
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- PDF generator uses these containers to keep the layout consistent -->
+    <div class="pdf-only" aria-hidden="true">
+      <div id="pdf-root">
+        <div id="pdf-title"></div>
+        <div id="pdf-content"></div>
+      </div>
+    </div>
+
+    <footer class="app-footer">
+      <span class="muted">Barangay Profile Web App (Standalone) • Local Storage + PDF Export</span>
+    </footer>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
+
